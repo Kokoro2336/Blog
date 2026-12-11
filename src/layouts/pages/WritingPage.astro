@@ -5,7 +5,12 @@ import PostTags from "@components/common/PostTags.astro"
 import Back from "@components/common/Back.astro"
 import { formatDate } from "@utils/formatDate"
 
-const { frontmatter, readingTime } = Astro.props
+const {
+  frontmatter,
+  readingTime,
+  backLabel = "Back to Writings",
+  backHref = "/writings",
+} = Astro.props
 const { title, description, date, tags } = frontmatter.data
 
 const formattedDate = formatDate(date, "long")
@@ -25,6 +30,6 @@ const formattedDate = formatDate(date, "long")
 
     <PostTags tags={tags} />
 
-    <Back label="Back to Writings" href="/writings" class="mt-8" />
+    <Back label={backLabel} href={backHref} class="mt-8" />
   </Prose>
 </BaseLayout>

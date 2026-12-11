@@ -1,0 +1,31 @@
+---
+import { type CollectionEntry, render } from "astro:content"
+
+import WritingPage from "@layouts/pages/WritingPage.astro"
+import { getKamui } from "@utils/getContent"
+
+export async function getStaticPaths() {
+  const kamuiEntries = getKamui()
+
+  return (await kamuiEntries).map((kamuiEntry) => ({
+    params: { id: kamuiEntry.id },
+    props: { kamuiEntry },
+  }))
+}
+
+interface Props {
+  kamuiEntry: CollectionEntry<"kamui">
+}
+
+const { kamuiEntry } = Astro.props
+const { Content, remarkPluginFrontmatter } = await render(kamuiEntry)
+---
+
+<WritingPage
+  frontmatter={kamuiEntry}
+  readingTime={remarkPluginFrontmatter.minutesRead}
+  backLabel="Back to 朝希亭"
+  backHref="/kamui"
+>
+  <Content />
+</WritingPage>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro"
+import Prose from "@components/common/Prose.astro"
+import WritingCard from "@components/section/writings/WritingCard.astro"
+import { getKamui } from "@utils/getContent"
+
+const { title = "朝希亭", description = "朝希亭" } = Astro.props
+
+const kamuiEntries = await getKamui()
+---
+
+<BaseLayout title={title} description={description}>
+  <Prose>
+    <h1>朝希亭</h1>
+    {
+      kamuiEntries.length > 0 ? (
+        <div class="not-prose flex flex-col gap-y-8">
+          {kamuiEntries.map((kamuiEntry) => (
+            <WritingCard writingEntry={kamuiEntry} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-muted-foreground">暂无文章。</p>
+      )
+    }
+  </Prose>
+</BaseLayout>

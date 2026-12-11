@@ -11,18 +11,26 @@ const pages = defineCollection({
   }),
 })
 
+const postSchema = z.object({
+  title: z.string(),
+  description: z.string().optional(),
+  date: z.coerce.date(),
+  tags: z.array(z.string()).default([]),
+  draft: z.boolean().default(false),
+})
+
 const writings = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/writings" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
+  schema: postSchema,
+})
+
+const kamui = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/kamui" }),
+  schema: postSchema,
 })
 
 export const collections = {
   pages,
   writings,
+  kamui,
 }

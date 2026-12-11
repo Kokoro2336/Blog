@@ -4,7 +4,7 @@ import type { CollectionEntry } from "astro:content"
 import { formatDate } from "@utils/formatDate"
 
 interface Props {
-  writingEntry: CollectionEntry<"writings">
+  writingEntry: CollectionEntry<"writings" | "kamui">
 }
 
 const { writingEntry } = Astro.props
