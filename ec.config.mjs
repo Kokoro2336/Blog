@@ -6,7 +6,8 @@ export default defineEcConfig({
   themes: ["monokai"],
   styleOverrides: {
     codeFontFamily: "Geist Mono Variable, monospace",
-    uiFontFamily: "Geist Variable, sans-serif",
+    uiFontFamily:
+      '"Noto Serif SC Variable", "Source Han Serif SC", "Source Han Serif CN", serif',
     borderColor: "transparent",
   },
   plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
