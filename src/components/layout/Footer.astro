@@ -5,14 +5,22 @@ const year = new Date().getFullYear()
 ---
 
 <footer
-  class="mt-16 inline-flex items-baseline justify-between gap-x-4 pt-8 text-xs text-muted-foreground sm:text-sm"
+  class="mt-16 grid grid-cols-3 items-baseline gap-x-4 pt-8 text-xs text-muted-foreground sm:text-sm"
 >
-  <p>
+  <p class="justify-self-start">
     &copy; {year}
     <span class="font-medium text-foreground/80">{config.site.author}</span>
   </p>
 
-  <p>
+  <p class="justify-self-center">
+    <a
+      href="/rss.xml"
+      class="font-medium text-foreground/80 underline underline-offset-2 transition-colors duration-200 ease-out hover:text-foreground"
+      >RSS</a
+    >
+  </p>
+
+  <p class="justify-self-end text-right">
     Built with <a
       href="https://github.com/odhyp/astro-sidey"
       target="_blank"
