@@ -288,4 +288,11 @@
   .heading-anchor:hover::before {
     @apply text-muted-foreground/75;
   }
+
+  /* KaTeX display math overflow handling */
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
 }

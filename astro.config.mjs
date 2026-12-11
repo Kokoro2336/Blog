@@ -17,6 +17,8 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs"
 import rehypeLightbox from "./src/plugins/rehype-lightbox.mjs"
 import rehypeSlug from "rehype-slug"
 import rehypeAutolinkHeadings from "rehype-autolink-headings"
+import remarkMath from "remark-math"
+import rehypeKatex from "rehype-katex"
 
 // Sidey Config
 import { sideyConfig } from "./sidey.config.ts"
@@ -29,8 +31,9 @@ export default defineConfig({
   integrations: [astroExpressiveCode(), mdx(), icon(), sitemap()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkReadingTime],
+      remarkPlugins: [remarkReadingTime, remarkMath],
       rehypePlugins: [
+        rehypeKatex,
         rehypeLightbox,
         rehypeSlug,
         [
