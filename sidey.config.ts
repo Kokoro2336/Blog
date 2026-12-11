@@ -34,7 +34,6 @@ export const sideyConfig = {
     { label: "Home", href: "/" },
     { label: "Writings", href: "/writings" },
     { label: "朝希亭", href: "/kamui" },
-    { label: "About", href: "/about" },
   ],
 }
 
