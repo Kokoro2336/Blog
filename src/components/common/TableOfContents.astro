@@ -1,0 +1,103 @@
+---
+import type { MarkdownHeading } from "astro"
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+
+const tocHeadings = headings.filter(
+  (h) => h.depth >= 1 && h.depth <= 3 && h.slug !== "footnote-label"
+)
+
+const minDepth =
+  tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.depth)) : 1
+
+const indentClass = (depth: number) => {
+  const level = depth - minDepth
+  if (level <= 0) return "pl-0"
+  if (level === 1) return "pl-3"
+  return "pl-6"
+}
+---
+
+{
+  tocHeadings.length > 0 && (
+    <nav
+      aria-label="Table of contents"
+      class="sticky top-16 mt-16 max-h-[calc(100vh-8rem)] overflow-y-auto border-l border-border/50 pl-6 text-xs"
+    >
+      <p class="mb-2 font-medium text-foreground/80">On this page</p>
+      <ul class="space-y-1.5">
+        {tocHeadings.map((heading) => (
+          <li class={indentClass(heading.depth)}>
+            <a
+              href={`#${heading.slug}`}
+              data-toc-link={heading.slug}
+              class="block leading-snug text-muted-foreground transition-colors duration-200 ease-out hover:text-foreground"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const tocLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")
+  )
+
+  if (tocLinks.length > 0) {
+    const headingElements = tocLinks
+      .map((link) => {
+        const id = link.dataset.tocLink
+        return id ? document.getElementById(id) : null
+      })
+      .filter((el): el is HTMLElement => el !== null)
+
+    const setActive = (activeId: string) => {
+      for (const link of tocLinks) {
+        const isActive = link.dataset.tocLink === activeId
+        link.classList.toggle("text-foreground!", isActive)
+        link.classList.toggle("font-medium", isActive)
+        link.classList.toggle("text-muted-foreground", !isActive)
+      }
+    }
+
+    const updateActiveFromScroll = () => {
+      const offset = 96
+      let activeId = headingElements[0]?.id ?? ""
+
+      for (const heading of headingElements) {
+        if (heading.getBoundingClientRect().top <= offset) {
+          activeId = heading.id
+        } else {
+          break
+        }
+      }
+
+      if (activeId) {
+        setActive(activeId)
+      }
+    }
+
+    let ticking = false
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(() => {
+          updateActiveFromScroll()
+          ticking = false
+        })
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("hashchange", updateActiveFromScroll)
+    updateActiveFromScroll()
+  }
+</script>

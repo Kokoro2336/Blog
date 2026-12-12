@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props
+const hasAside = Astro.slots.has("aside")
 ---
 
 <!doctype html>
@@ -25,7 +26,12 @@ const { title, description, image } = Astro.props
 
   <body class="antialiased">
     <div
-      class="mx-auto flex min-h-svh w-full max-w-3xl flex-col px-4 sm:min-h-screen md:grid md:grid-cols-[1fr_4fr] md:gap-8 md:px-8 md:pr-8"
+      class:list={[
+        "mx-auto flex min-h-svh w-full flex-col px-4 sm:min-h-screen md:grid md:gap-8 md:px-8 md:pr-8",
+        hasAside
+          ? "max-w-3xl md:grid-cols-[1fr_4fr] lg:max-w-[68rem] lg:grid-cols-[minmax(8rem,1fr)_minmax(0,36rem)_13rem]"
+          : "max-w-3xl md:grid-cols-[1fr_4fr]",
+      ]}
     >
       <Sidebar />
 
@@ -36,6 +42,14 @@ const { title, description, image } = Astro.props
 
         <Footer />
       </div>
+
+      {
+        hasAside && (
+          <aside class="hidden lg:block">
+            <slot name="aside" />
+          </aside>
+        )
+      }
     </div>
 
     <Lightbox />

@@ -18,12 +18,13 @@ interface Props {
 }
 
 const { kamuiEntry } = Astro.props
-const { Content, remarkPluginFrontmatter } = await render(kamuiEntry)
+const { Content, headings, remarkPluginFrontmatter } = await render(kamuiEntry)
 ---
 
 <WritingPage
   frontmatter={kamuiEntry}
   readingTime={remarkPluginFrontmatter.minutesRead}
+  headings={headings}
   backLabel="Back to 朝希亭"
   backHref="/kamui"
 >

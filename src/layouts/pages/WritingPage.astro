@@ -1,19 +1,27 @@
 ---
+import type { MarkdownHeading } from "astro"
+
 import BaseLayout from "@layouts/BaseLayout.astro"
 import Prose from "@components/common/Prose.astro"
 import PostTags from "@components/common/PostTags.astro"
 import Back from "@components/common/Back.astro"
+import TableOfContents from "@components/common/TableOfContents.astro"
 import { formatDate } from "@utils/formatDate"
 
 const {
   frontmatter,
   readingTime,
+  headings = [],
   backLabel = "Back to Writings",
   backHref = "/writings",
 } = Astro.props
 const { title, description, date, tags } = frontmatter.data
 
 const formattedDate = formatDate(date, "long")
+const tocHeadings = headings.filter(
+  (h: MarkdownHeading) =>
+    h.depth >= 1 && h.depth <= 3 && h.slug !== "footnote-label"
+)
 ---
 
 <BaseLayout title={title} description={description}>
@@ -32,4 +40,10 @@ const formattedDate = formatDate(date, "long")
 
     <Back label={backLabel} href={backHref} class="mt-8" />
   </Prose>
+
+  {
+    tocHeadings.length > 0 && (
+      <TableOfContents slot="aside" headings={tocHeadings} />
+    )
+  }
 </BaseLayout>
